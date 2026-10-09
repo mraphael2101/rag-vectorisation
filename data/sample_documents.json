@@ -1,0 +1,32 @@
+[
+  {
+    "title": "Retrieval-Augmented Generation (RAG) Architecture Overview",
+    "content": "Retrieval-Augmented Generation (RAG) is an AI architectural pattern that optimizes the output of Large Language Models (LLMs) by referencing an authoritative knowledge base outside of its training data sources before generating a response. RAG reduces hallucinations, grounds responses in private domain knowledge, and allows organizations to update information dynamically without fine-tuning model weights.",
+    "category": "Architecture"
+  },
+  {
+    "title": "Weaviate Vector Database and Inverted Index Fundamentals",
+    "content": "Weaviate is an open-source, cloud-native vector database designed to store both data objects and their vector representations. It builds an Approximate Nearest Neighbor (ANN) index (such as HNSW) alongside a traditional inverted index for keyword search. This dual indexing architecture enables sub-millisecond similarity search, filtered vector search, and hybrid search across billions of objects.",
+    "category": "Database"
+  },
+  {
+    "title": "Understanding Dense Vector Embeddings and Semantic Search",
+    "content": "Dense vector embeddings convert human language and textual documents into numerical vectors in a high-dimensional space where semantic similarity corresponds to spatial proximity (e.g., cosine similarity or dot product). Unlike traditional keyword matching which relies on exact lexical tokens, semantic search identifies relevant documents even when queries use synonyms, paraphrases, or alternative terminology.",
+    "category": "Machine Learning"
+  },
+  {
+    "title": "Hybrid Search: Combining BM25 Keyword and Vector Retrieval",
+    "content": "Hybrid search combines sparse keyword retrieval (BM25) with dense vector retrieval to produce superior search rankings. BM25 excels at exact keyword matches, domain acronyms, product IDs, and code identifiers, while dense vectors capture semantic meaning and intent. Weaviate fuses both scores using Reciprocal Rank Fusion (RRF) or relative score fusion to deliver balanced, resilient retrieval.",
+    "category": "Search"
+  },
+  {
+    "title": "Azure OpenAI and Private AI Endpoint Security",
+    "content": "Enterprise deployments of Azure OpenAI isolate model inference endpoints within Azure Virtual Networks (VNet) using Azure Private Endpoints. This configuration ensures that API traffic never traverses the public internet. Access can be secured with Microsoft Entra ID (formerly Azure AD) managed identities or role-based access control (RBAC), eliminating long-lived API keys and fulfilling enterprise compliance requirements.",
+    "category": "Cloud & Security"
+  },
+  {
+    "title": "Prompt Engineering and Context Augmentation in RAG Pipelines",
+    "content": "In a RAG workflow, retrieved documents are structured into a grounded context window passed to the LLM. Effective context augmentation includes clear system instructions, source attribution headers, and explicit constraints instructing the model to rely strictly on the provided context. This ensures that the generated answers are verifiable, factual, and traceable to source data.",
+    "category": "AI Engineering"
+  }
+]

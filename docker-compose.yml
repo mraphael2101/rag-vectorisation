@@ -1,0 +1,23 @@
+services:
+  weaviate:
+    image: cr.weaviate.io/semitechnologies/weaviate:1.27.0
+    restart: on-failure:0
+    ports:
+      # HTTP / REST endpoint
+      - "8080:8080"
+      # gRPC endpoint (required by Weaviate Python client v4)
+      - "50051:50051"
+    environment:
+      QUERY_DEFAULTS_LIMIT: 25
+      AUTHENTICATION_ANONYMOUS_ACCESS_ENABLED: 'true'
+      PERSISTENCE_DATA_PATH: '/var/lib/weaviate'
+      # Set default vectorizer module ('none' allows client-side vector search or BM25/keyword search)
+      DEFAULT_VECTORIZER_MODULE: 'none'
+      # Enable Azure OpenAI / OpenAI modules if server-side vectorization or generative modules are desired
+      ENABLE_MODULES: 'text2vec-azure-openai,text2vec-openai,generative-azure-openai'
+      CLUSTER_HOSTNAME: 'node1'
+    volumes:
+      - weaviate_data:/var/lib/weaviate
+
+volumes:
+  weaviate_data:
